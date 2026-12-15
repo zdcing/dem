@@ -1,6 +1,6 @@
 # V6.3 周期风的施加、标定与同通量分析
 
-> 专题说明。当前 SCNet 提交命令和默认参数以 [V6.4 运行入口](../../README.md) 为准。
+> 专题说明。当前命令和参数以 [本地运行说明](../../README.md) 为准。
 
 > V6.4 周期压力梯度及对照参数见 [V6.4 说明](../V64_PRESSURE_CN.md)。压力组的 `plots/plot_wind_flux.py` 默认显示计算得到的参考风速，`plots/analyze_mono_transport.py` 的相位参考为外部速度扰动。下文顶部周期摩阻风速的说明适用于剪切组。
 
@@ -10,7 +10,7 @@
 
 ## 1　顶部周期剪切应力对照
 
-从 run_cases 提交 `sbatch periodic_unsteady.slurm 1 1e-6 stress`。需要无沙标定时在末尾加目标参考振幅，例如 0.01。周期压力梯度主组和对照组均使用相同的非定常求解器。
+历史参数表仅供查阅。当前两域统一为 0.30 m，首次碰顶停算。根目录执行 `python run_local.py stress --gust-period 1`。无沙标定可追加 --target-ref-amplitude 0.01。周期压力梯度主组和对照组均使用相同的非定常求解器。
 
 ## 2　三种高度各自代表什么
 

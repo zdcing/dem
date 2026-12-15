@@ -39,13 +39,11 @@
 
 ## 同一沙床对照
 
-首次用本版重新沉降。旧输运检查点和缺少末段记录的旧沉降文件不用于新试验。主算例先按常规提交，完成沉降并生成合格的 settling.json 后，可将同一床面用于 1036 层。将路径换成实际目录。
+从根目录执行第一行。待主组完成沉降并通过检查，将第二行的路径替换为实际结果目录。更换种子时重新沉降，切换驱动时保持参考点与初床一致。只复用独立验收通过的无风床，不复用输运检查点。
 
-~~~bash
-cd ~/DEM/AeoLmp/run_cases
-sbatch periodic_unsteady.slurm 1 1e-6 pressure
-# 等主组完成沉降检查后再执行下一行
-SETTLED_FROM="$PWD/runs/主组实际目录名" AIR_CELLS=1036 sbatch periodic_unsteady.slurm 1 1e-6 pressure
+~~~powershell
+python run_local.py pressure --gust-period 1
+python run_local.py pressure --gust-period 1 --air-cells 1036 --settled-from "runs/主组实际目录名"
 ~~~
 
 复用时校验初态、接触参数、沉降设置及沉降重启文件、终帧、采样记录的 SHA-256。在两组 config.json 和 settling.json 中核对相同的床面来源。两套网格应使用相同驱动、起风时刻和沉降床。正式的周期稳态和网格无关性仍需用完整工况评估。

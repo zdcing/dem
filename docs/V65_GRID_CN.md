@@ -2,20 +2,12 @@
 
 ## 正式算例
 
-从 AeoLmp/run_cases 目录提交。以下是 1 s 周期、压力梯度驱动的两种分辨率。默认脚本保留纯流体启动、前 5 s 恒定、共 20 s 输运、0.5 s 沉降、原始轨迹每 5 ms 一帧。如需冲击启动，在脚本中将 --startup fluid 改为 --startup impact，两组保持一致。执行两行将产生两个作业。
+从根目录执行第一行。待主组完成沉降并通过检查，将第二行的路径替换为实际结果目录。更换种子时重新沉降，切换驱动时保持参考点与初床一致。只复用独立验收通过的无风床，不复用输运检查点。
 
-~~~bash
-sbatch periodic_unsteady.slurm 1 1e-6 pressure
-AIR_CELLS=1036 sbatch periodic_unsteady.slurm 1 1e-6 pressure
+~~~powershell
+python run_local.py pressure --gust-period 1
+python run_local.py pressure --gust-period 1 --air-cells 1036 --settled-from "runs/主组实际目录名"
 ~~~
-
-对照组可以复用已完成沉降的主组床面。将下面路径替换为主组实际输出目录，确认其中有 settled.restart、settled.dump、settling_history.dat、settling.json、initial.data 和 config.json。该命令可代替上面的第二行。
-
-~~~bash
-SETTLED_FROM="$PWD/runs/主组实际目录名" AIR_CELLS=1036 sbatch periodic_unsteady.slurm 1 1e-6 pressure
-~~~
-
-切换到顶部周期剪切驱动可将 pressure 改成 stress。标定目标振幅仍用第 4 个位置参数。直接用 run.sh 时通过 --air-cells 518 或 --air-cells 1036 选择。上边界由地面坐标零点算起固定在 0.30 m，当前颗粒顶与空气顶重合，[首次碰顶立即停算](V652_LID_CN.md)，详见[统一顶面与沉降](V651_BED_CN.md)。请勿同时指定其他空气顶高或自定义均匀层厚。原来的小域测试和历史回归测试使用对应旧协议。V6.5.1 输运输入和检查点不能用于 V6.5.2 正式输运。
 
 ## 空气网格
 
@@ -37,10 +29,10 @@ motion.dump 的 wind_sample_z_m 沿用可见投影形心高度，供几何分析
 
 ## 验证与续算
 
-编译作业包含 518 层压力与 1036 层剪切的双进程小域运行及续算检查。检查实际结果可运行以下命令。
+既有编译自检包含 518 层压力与 1036 层剪切的双进程小域运行及续算检查。检查实际结果可运行以下命令。
 
 ~~~bash
-python3 check_periodic.py runs/实际目录名
+python run_cases/check_periodic.py runs/实际目录名
 ~~~
 
 输出中 mesh 给出层数、剖面数、从剖面重算的最大空气动量误差及反作用力分配方法。只有同一网格、同一驱动及其他续算要求一致的输沙检查点可以继续运行。网格切换需从同一沉降床重新开始输运，V6.4 的输沙检查点不能转换为 V6.5。

@@ -1,6 +1,6 @@
 # 周期风下的通量增长、衰减和颗粒动力学
 
-> 专题说明。当前 SCNet 提交命令和默认参数以 [V6.4 运行入口](../../README.md) 为准。
+> 专题说明。当前命令和参数以 [本地运行说明](../../README.md) 为准。
 
 ## 从一对同通量样本开始
 
@@ -23,7 +23,7 @@
 
 ## 怎样读涨落输出
 
-`run_cases/run.sh` 在输运和飞行整理完成后自动生成 `branch_analysis/`。单独运行 `python run_cases/analyze_branches.py CASE --out OUTPUT` 可以换口径复算。主要输出如下。
+`run_local.py` 在输运和飞行整理完成后自动生成 `branch_analysis/`。单独运行 `python run_cases/analyze_branches.py CASE --out OUTPUT` 可以换口径复算。主要输出如下。
 
 | 文件 | 每行的含义 |
 |---|---|

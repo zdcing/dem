@@ -1,47 +1,38 @@
-# 运行与结果索引
+# 本地运行与结果索引
 
-[首次部署与编译](../README.md) 完成后进入 AeoLmp/run_cases。下面的运行命令都从这个目录执行。
+回到 [AeoLmp 根目录](../README.md)，在 PowerShell 中从根目录运行命令。
 
-## 1　提交作业
+## 1　启动
 
-[V6.5.2 碰顶与异常记录](../docs/V652_LID_CN.md)　有 INVALID_CASE.json 的目录整次失效，不能用于论文统计或续算。
-
-[沉降说明](../docs/V651_BED_CN.md)　两域均高 0.30 m，首次运行请重新沉降。默认使用 518 层。加密验证可用以下命令。保持两组驱动、周期和初床一致，详见[两套网格与沉降床复用](../docs/V65_GRID_CN.md)。
-
-~~~bash
-AIR_CELLS=1036 sbatch periodic_unsteady.slurm 1 1e-6 pressure
+~~~powershell
+python run_local.py steady --seconds 10
+python run_local.py pressure --gust-period 1 --seconds 20
 ~~~
 
-只修改 [periodic_unsteady.slurm](periodic_unsteady.slurm) 即可设置正式工况。两种驱动共用这个入口。
-
-~~~bash
-sbatch periodic_unsteady.slurm 1 1e-6 pressure
-sbatch periodic_unsteady.slurm 1 1e-6 stress
-~~~
-
-每行提交一个独立作业，周期均为 1 s。以上命令使用各自默认振幅。若希望在无沙参考点匹配振幅，见 [标定说明](../docs/V64_PRESSURE_CN.md)。改变参数前确认输出路径和种子。
+每行是一个独立算例。默认结果保存在根目录的 runs 下。参见[同床加密对照](../docs/V65_GRID_CN.md)。
 
 ## 2　查看进度
 
-~~~bash
-squeue -u "$USER"
+运行时屏幕打印实际结果目录和当前阶段。在另一个 PowerShell 窗口进入算例根目录，把下一行换成实际名称。沉降阶段看 settling_history.dat，输运阶段看 transport.csv 的 time 列。写盘缓冲可能使进度稍有延迟。
+
+~~~powershell
+$caseDir = "runs\实际算例目录名"
+Get-Content "$caseDir\settling_history.dat" -Tail 3
+Get-Content "$caseDir\transport.csv" -Tail 1
 ~~~
 
-作业开始后，到 unsteady_作业号.out 查找 Output directory。错误信息在同一目录下的 unsteady_作业号.err。结果目录 runs/ 由程序创建。每个作业单独建一个子目录。
+异常时先检查 INVALID_CASE.json，再看 screen.settle、prepare.log 或 screen.transport。计算完成后打开 validation_checks.json 和 summary.json。恒定风不生成周期配对文件。需要独立复查或画图时执行以下命令。
+
+~~~powershell
+python run_cases/check_periodic.py "$caseDir"
+python run_cases/plots/plot_wind_flux.py "$caseDir" --flux Q_all
+~~~
 
 ## 3　查找结果
 
-把下方变量中的目录名换成自己日志里的名称。
-
-~~~bash
-case_dir="runs/你的算例目录名"
-python3 check_periodic.py "$case_dir"
-python3 plots/plot_wind_flux.py "$case_dir" --flux Q_all
-~~~
-
 | 想了解什么 | 相对于算例目录的文件 |
 |---|---|
-| 本次实际运行参数和源文件版本 | config.json、SOURCE_HASHES.json |
+| 本次实际运行参数和源文件版本 | config.json、SOURCE_HASHES.json、local_run.json |
 | 输运时序、剪切应力与动量收支 | transport.csv、summary.json |
 | 每个周期的无沙、含沙风速响应 | branch_analysis/wind_cycles.csv |
 | 周期重复性与输沙事件质量 | branch_analysis/branch_cycles.csv、branch_analysis/branch_events.csv |
@@ -54,7 +45,7 @@ python3 plots/plot_wind_flux.py "$case_dir" --flux Q_all
 
 ## 4　代码位置
 
-- [run.sh](run.sh) 调用 [prepare.py](prepare.py) 生成输入，随后自动执行 [整体分析](analyze.py)、[运动分析](analyze_motion.py) 和 [分支配对](analyze_branches.py)。
+- [本地入口](../run_local.py) 调用 [prepare.py](prepare.py) 生成输入，随后自动执行 [整体分析](analyze.py)、[运动分析](analyze_motion.py) 和 [分支配对](analyze_branches.py)。
 - [calibrate_upper.py](calibrate_upper.py) 负责无沙标定。[check_periodic.py](check_periodic.py) 检查风场和动量收支。[check_shelter.py](check_shelter.py) 复核受风投影。
 - [diagnostics/](diagnostics/) 为这些脚本共用的检查、事件和剖面模块，通常无需直接运行。
 - [plots/](plots/) 放绘图及单粒径分析脚本。[offline/](offline/) 保留原始颗粒轨迹的离线抽帧工具。

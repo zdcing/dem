@@ -1,42 +1,22 @@
-> 本文记录 V6.4。V6.5.1 的正式颗粒域和空气域统一使用 0.30 m 顶面，下面的旧高度命令只适用于历史版本。见[当前设置](V651_BED_CN.md)。
+# 周期压力梯度与空气动量守恒
 
-# V6.4 周期压力梯度与空气动量守恒
+以下方程从 V6.4 引入。V6.5.2 的颗粒域与空气域均高 0.30 m，顶部判据见[碰顶说明](V652_LID_CN.md)。周期压力梯度组施加高度均匀的顺风加速度，顶部保持恒定剪切。剪切组从空气顶传入周期剪切。两种驱动均求解非定常空气动量方程。
 
-## 先选要比较的量
+## 比较相同无沙参考风速基频振幅
 
-正式入口为 [periodic_unsteady.slurm](../run_cases/periodic_unsteady.slurm)。主组 pressure 在整个空气域施加相同的顺风向加速度，顶部保持恒定剪切应力。对照组 stress 沿用 V6.3，从空气顶传入周期剪切应力。二者都使用一维非定常空气动量方程和 DEM 双向耦合。原始全颗粒 motion.dump 仍每 5 ms 一帧。旧版命令行直接调用 prepare.py 或 run.sh 时，省略 --wind-driver 仍按 stress 解释。
+从 AeoLmp 根目录运行。标定在输运前完成，不用含沙反馈追踪目标值。
 
-从全新目录解压、编译及自检的方法见 [部署说明](../README.md)。进入 run_cases 后，以下命令每行提交一个独立作业。选一套实验即可。
-
-**比较相同周期平均顶部剪切应力下的两种输入。** 第一个数字是周期，第二个数字是空气求解残差容差。
-
-~~~bash
-sbatch periodic_unsteady.slurm 1 1e-6 pressure
-sbatch periodic_unsteady.slurm 1 1e-6 stress
+~~~powershell
+python run_local.py pressure --gust-period 1 --target-ref-amplitude 0.01
+python run_local.py stress --gust-period 1 --target-ref-amplitude 0.01
 ~~~
 
-**比较相同无沙参考风速基频振幅下的两种输入。** 建议用于区分激励强弱和驱动方式的影响。第四个数字 0.01 表示无沙参考点速度的一次谐波振幅为 0.01 m/s。标定发生在输运前，输运中不使用含沙反馈去追踪目标值。
+无沙预扫描默认最大步长为 0.0005 s，指定目标时缩小到 0.000125 s。正式模拟仍使用 0.000010 s 的空气更新间隔，需复核实际运行中无沙参考振幅。标定只在输入振幅上限内搜索。pressure 调整 B，stress 调整 A 并重算背景摩阻风速，以保持周期平均顶部剪切应力。两组参考点的相位、壁面剪切、含沙风速和实际 Q 仍可能不同。上述 0.01 m/s 是 1 s 工况下的示例。0.5 s、空气顶 0.30 m 的无沙剪切组试算只有约 0.00457 m/s，要求 0.01 会停止。可在根目录先检查同一张床的可达范围。示例床高必须换作自己沉降床的初始空气下边界，或用 --case 指向同模式已准备好的目录。
 
 ~~~bash
-sbatch periodic_unsteady.slurm 1 1e-6 pressure 0.01
-sbatch periodic_unsteady.slurm 1 1e-6 stress 0.01
+python run_cases/calibrate_upper.py --floor-m 0.00351906 --air-top-m 0.30 --wind-driver pressure --periods 0.5 1
+python run_cases/calibrate_upper.py --floor-m 0.00351906 --air-top-m 0.30 --wind-driver stress --periods 0.5 1
 ~~~
-
-无沙预扫描默认最大步长为 0.0005 s，指定目标时缩小到 0.000125 s。正式模拟仍使用 0.000010 s 的空气更新间隔，需复核实际运行中无沙参考振幅。标定只在输入振幅上限内搜索。pressure 调整 B，stress 调整 A 并重算背景摩阻风速，以保持周期平均顶部剪切应力。两组参考点的相位、壁面剪切、含沙风速和实际 Q 仍可能不同。上述 0.01 m/s 是 1 s 工况下的示例。0.5 s、空气顶 0.30 m 的无沙剪切组试算只有约 0.00457 m/s，要求 0.01 会停止。可在 run_cases 中先检查同一张床的可达范围。示例床高必须换作自己沉降床的初始空气下边界，或用 --case 指向同模式已准备好的目录。
-
-~~~bash
-python3 calibrate_upper.py --floor-m 0.00351906 --air-top-m 0.30 --wind-driver pressure --periods 0.5 1
-python3 calibrate_upper.py --floor-m 0.00351906 --air-top-m 0.30 --wind-driver stress --periods 0.5 1
-~~~
-
-**原高度对照和高度检查** 可在提交时单独改空气顶。默认颗粒反射面位于全局 z = 0.20 m，空气顶位于 z = 0.30 m。固定参考点在初始空气下边界上方 0.010 m。实际空气厚度随床面改变。高出颗粒域的部分只求空气。选择 0.30 m 的无沙试验数据见 [本地验收](../validation_records/v64/README.md)。
-
-~~~bash
-AIR_TOP_M=0.20 sbatch periodic_unsteady.slurm 1 1e-6 stress
-AIR_TOP_M=0.40 sbatch periodic_unsteady.slurm 1 1e-6 pressure
-~~~
-
-更换模式、高度或驱动参数请从相同沉降床重新开始。可在提交前设置 SETTLED_FROM 指向兼容的沉降结果目录。不得以 V6.3 输运检查点冒充 V6.4，V6.4 也会拒绝续算时切换驱动、改变振幅、周期、开始时间或参考高度。V6.3 原输入仍可使用原 upper63 语法复算。旧式第三个数字参数会选 stress，只有两个参数则按新的主组 pressure 运行。
 
 ## 这股风怎样施加
 
@@ -74,7 +54,7 @@ $J_{wall}$ 是空气壁面剪切损失，$J_{bed}$ 是颗粒向固定床传递�
 
 ## 结果先看哪里
 
-1. 在 run_cases 下执行 **python3 check_periodic.py runs/算例目录名**。检查 cumulative_air_Pa_s 下的 residual、clean_residual、joint_residual 和 exchange_error。脚本独立核验时间、驱动、冲量、窗口连续性和累计闭合。还要看 upper 中的碰顶计数。
+1. 在根目录执行 **python run_cases/check_periodic.py runs/算例目录名**。检查 cumulative_air_Pa_s 下的 residual、clean_residual、joint_residual 和 exchange_error。脚本独立核验时间、驱动、冲量、窗口连续性和累计闭合。还要看 upper 中的碰顶计数。
 2. 在 transport.csv 中，air_pressure_U 是外部正弦参考，air_pressure_a 和 air_dpdx 是窗口末瞬时值。air_dU_pressure、air_J_pressure 是窗口内积分量。air_U_ref 是含沙参考风速，clean_U_ref 是无沙参考风速。压力组 ustar_applied 恒定属正常现象。
 3. 在 branch_analysis/wind_cycles.csv 看每个完整驱动周期的基频振幅、相位和冲量。momentum_cycle 为 aligned 时才合计收支。若周期边界落在 0.5 ms 统计窗口内部，会标记 unaligned，仅保留风速谐波诊断。要逐周期查账，令开始时间与周期均为统计窗口的整数倍。
 4. 研究等 Q 不对称时，先看 branch_pairs.csv 的 kind=level、status=paired，核对实际 Q 差，再看 branch_overview.csv 和 branch_profiles.csv。默认用 Q_all 配对。branch_wind_pairs.csv 是另一种比较，其 target_pressure_U 表示相同的外部速度扰动。压力组 Q 相对于正弦 $U_p$ 的滞后和相对于余弦加速度的滞后相差四分之一周期。建议同时报告 Q 相对于实际 air_U_ref 的滞后，注意相位环绕和弱信号。

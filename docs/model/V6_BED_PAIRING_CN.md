@@ -1,10 +1,10 @@
 # V6　床面识别与同通量配对
 
-> 专题说明。当前 SCNet 提交命令和默认参数以 [V6.4 运行入口](../../README.md) 为准。
+> 专题说明。当前命令和参数以 [本地运行说明](../../README.md) 为准。
 
 ## 当前测床参数
 
-见 [正式脚本](../../run_cases/periodic_unsteady.slurm) 和 [邻粒遮挡](V61_SHELTER_CN.md)。
+见 [正式脚本](../../run_local.py) 和 [邻粒遮挡](V61_SHELTER_CN.md)。
 
 ```bash
 --bed-drag sheltered \
@@ -41,7 +41,7 @@
 - `--match-flux all` 用全部活动颗粒的 Q_all 寻找交点。`--match-flux fixed` 用固定统计面以上的 Q_salt_fixed。固定统计面仍为沉降后表面 P99 + 0.5d。两套匹配回答不同问题。固定层以上的飞行不一定都属于跃移。
 - `range` 把左右两个谷值中较高的一个作为共同下限，再按共同下限到峰值的比例取点。`peak` 直接取峰值的比例。两套口径分别汇总，不能相加作为独立样本。默认 20% 到 90%，100% 只有一个峰，不配成两侧样本。
 - 在平滑信号中分别寻找唯一的向上和向下交点。以交点为中心，半窗取 max(半个输出间隔, min(10 ms, 0.01T))，对齐到统计窗口边界。没有交点、多次同向穿越、窗口越过谷或峰、分辨率不足、局部斜率不符合方向的记录不纳入匹配。
-- 分别用两个窗口内的**原始统计通量均值** G、D 验收。要求两者为正、窗口不重叠。第一项 2|G−D|/(|G|+|D|) 不超过 `--max-mismatch`，第二项 max(|G−Q目标|, |D−Q目标|)/Q目标 不超过 `--max-target-error`。两项默认均为 0.02。结果为近似等 Q，保留实际偏差。正式脚本的分析参数在 `run_cases/run.sh` 最后一行。
+- 分别用两个窗口内的**原始统计通量均值** G、D 验收。要求两者为正、窗口不重叠。第一项 2|G−D|/(|G|+|D|) 不超过 `--max-mismatch`，第二项 max(|G−Q目标|, |D−Q目标|)/Q目标 不超过 `--max-target-error`。两项默认均为 0.02。结果为近似等 Q，保留实际偏差。正式脚本的分析参数在 `run_local.py` 的分支分析调用中。
 - `kind=level` 且 `status=paired` 才是通过的同通量点。`mismatch` 表示两侧不同，`off_target` 表示两侧接近但偏离目标，`unpaired` 的具体原因看 `rise_status` 和 `fall_status`。`kind=band` 的两侧可用时标记 `interval`，保留时长、通量和实际差异，用于区间研究，不进等 Q 点差值汇总。
 - 共用时间口径为 (start_step, end_step]。起跳角、飞行时间、跳高按起跳时刻归属，入射速度按落地时刻归属。增长与衰减分别统计完整且未左删失的已分类床粒飞行。处在窗口开始时刻的起跳属于前一窗口。角度、入射速度和反弹速度各有单独的有效样本数。支持同一事件落入不同通量档的重叠窗口，统计推断时应按事件和种子分组。
 - 窗口表中 `cross_phase` 为交点在外部风中的相位比例，`slope` 为交点窗口附近的平滑通量斜率，`target_rel_error` 是该侧均值对目标的偏差。`h0`、`N_exposed` 可用来判断同 Q 两侧的床面和暴露差异。`branch_summary.csv` 同时给出贡献事件数和风周期数。没有有效飞行样本时，均值留空。
@@ -63,4 +63,4 @@ python3 analyze_branches.py "$CASE" --out "$CASE/paired_fixed_v6" \
 
 先看 `branch_events.csv` 中的峰谷与筛选原因，再看中文 `branch_overview.csv` 和 `branch_pairs.csv`。`branch_profiles.csv` 保留各层原始统计，按 `pair_status` 过滤。`branch_analysis.json` 的 `point_status_counts` 和 `point_window_status_counts` 分别统计配对和单侧筛选结果。若开启两套定义或调整平滑宽度，分别报告保留率。`check_periodic.py` 仍可检查正在运行的部分数据，不能据其退出状态认定 20 s 生产算例已结束。
 
-[V6.4 验收记录](../../validation_records/v64/README.md) · [空气方程与边界](UNSTEADY_V5_CN.md)
+[V6.4 验收记录](../validation/v64/README.md) · [空气方程与边界](UNSTEADY_V5_CN.md)

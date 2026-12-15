@@ -1,6 +1,6 @@
 # V6.1　沙床测量与邻粒遮挡
 
-> 专题说明。当前 SCNet 提交命令和默认参数以 [V6.4 运行入口](../../README.md) 为准。
+> 专题说明。当前命令和参数以 [本地运行说明](../../README.md) 为准。
 
 > 受风投影使用当前空气下边界，详见 [动态边界说明](V62_BOUNDARY_CN.md)。
 
@@ -38,7 +38,7 @@
 
 ## 正式运行与复现
 
-在 [正式脚本](../../run_cases/periodic_unsteady.slurm) 中设置以下参数。
+在 [正式脚本](../../run_local.py) 中设置以下参数。
 
 ~~~bash
 --bed-drag sheltered \
@@ -68,4 +68,4 @@ python3 check_shelter.py CASE --step 0
 python3 check_shelter.py CASE --step 10000
 ~~~
 
-严格配对继续使用 kind=level 且 status=paired。branch_overview.csv 给出两侧的几何床高、半体积分数面、梯度面、空气面、有效数量、面积与平均遮挡率。branch_windows.csv 和 branch_pairs.csv 保存对应数值。只汇总配对窗口内的快照均值，留意短窗口样本数。参见 [同通量判定](V6_BED_PAIRING_CN.md) 和 [V6.4 验收记录](../../validation_records/v64/README.md)。
+严格配对继续使用 kind=level 且 status=paired。branch_overview.csv 给出两侧的几何床高、半体积分数面、梯度面、空气面、有效数量、面积与平均遮挡率。branch_windows.csv 和 branch_pairs.csv 保存对应数值。只汇总配对窗口内的快照均值，留意短窗口样本数。参见 [同通量判定](V6_BED_PAIRING_CN.md) 和 [V6.4 验收记录](../validation/v64/README.md)。

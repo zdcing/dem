@@ -1,6 +1,6 @@
 # 周期风算例的运动判据与垂向统计 V3
 
-> 专题说明。当前 SCNet 提交命令和默认参数以 [V6.4 运行入口](../../README.md) 为准。
+> 专题说明。当前命令和参数以 [本地运行说明](../../README.md) 为准。
 
 **新周期算例已启用 [起跳来源诊断 V4](ORIGIN_V4_CN.md)。** 运动分类、支承和分层沿用 V3。起跳来源、证据等级、未知比例和判据以 V4 说明为准。
 
@@ -18,7 +18,7 @@
 | 统计面选择会不会影响结论 | `branch_analysis/branch_pairs.csv` | diff_Q_above_0d、diff_Q_above_0p5d、diff_Q_above_1d、diff_Q_above_2d |
 | 如何复核某一颗粒 | `motion.dump`、`motion_flights.csv` | 用 id、takeoff_step 联合查找，留意 complete、left_censored |
 
-默认 `run.sh` 按全体可动颗粒的有符号总通量 Q_all 配对。先筛选 `kind=level` 且 `pair_status=paired` 的剖面，同一周期只比较相同 definition、low、high 的两侧。level 默认允许的窗口均值相对差为 2%，计算式为 2|Q升−Q降|/(|Q升|+|Q降|)。band 是通量区间，不能按等值点解释。峰值 100% 是两侧的公共端点。rise/fall 按输沙率确定，可能与风速升降不同步。检查 branch_cycles.csv 的峰形与周期重复性，特别关注多峰和平台。diff 表示增长侧减衰减侧。
+默认 `run_local.py` 按全体可动颗粒的有符号总通量 Q_all 配对。先筛选 `kind=level` 且 `pair_status=paired` 的剖面，同一周期只比较相同 definition、low、high 的两侧。level 默认允许的窗口均值相对差为 2%，计算式为 2|Q升−Q降|/(|Q升|+|Q降|)。band 是通量区间，不能按等值点解释。峰值 100% 是两侧的公共端点。rise/fall 按输沙率确定，可能与风速升降不同步。检查 branch_cycles.csv 的峰形与周期重复性，特别关注多峰和平台。diff 表示增长侧减衰减侧。
 
 ## 一颗沙粒是怎样被判断的
 
@@ -55,4 +55,4 @@
 - 各层厚度不同。比较单位高度输沙强度用 q_kg_m2_s，比较质量浓度用 C_kg_m3。Vx 和 Vz 为质量加权平均速度。H50、H90 从固定统计面向上量，分别累计到正向通量的 50%、90%。按层内均匀分布插值，查看 H90_bin_lo_m 和 H90_bin_hi_m 可判断分辨率。无正通量时留空。
 - 新增的四个统计面只在相同配对时间窗重新积分。动量预算和回填飞行通量限原固定面。若要判断起跳判据的稳健性，先比较 Q_final_hop_0p5d、Q_final_hop_1d、Q_final_hop_2d，再另开相同床、种子和风场的运行，分别改变支承力门槛、窗口或支承比例，检查差异方向和未分类份额。这里的默认门槛是可检验的工作定义，尚未经实验标定。
 
-[V6.4 验收记录](../../validation_records/v64/README.md)
+[V6.4 验收记录](../validation/v64/README.md)

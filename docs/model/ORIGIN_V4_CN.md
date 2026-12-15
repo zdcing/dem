@@ -1,6 +1,6 @@
 # 颗粒起跳来源 V4
 
-> 专题说明。当前 SCNet 提交命令和默认参数以 [V6.4 运行入口](../../README.md) 为准。
+> 专题说明。当前命令和参数以 [本地运行说明](../../README.md) 为准。
 
 ## 为什么保留 unknown
 
@@ -70,7 +70,7 @@ V4 建立在 [V3 支承判据](MOTION_V3_CN.md) 上。每次从受支承变为�
 
 新建周期算例默认启用 `--motion-criteria v3 --origin-model evidence`。`config.json` 中 motion.origin_schema 为 4。旧的 event_schema=3 保留原有事件合并机制。全体轨迹仍按 5 ms 保存，36 列不变。新证据写入事件和飞行表，事件及检查点会增大。compact 保留可分辨飞行和初始缺历史记录，普通极短失托仍只记总数。off 关闭逐次事件，不能回填来源。
 
-[SCNet 算例脚本](../../run_cases/periodic_unsteady.slurm) 中可直接改下列参数。前四项影响判据，最后一项是轨迹保存间隔。
+[本地入口](../../run_local.py) 中可直接改下列参数。前四项影响判据，最后一项是轨迹保存间隔。
 
 ```bash
 --motion-memory 0.002 \
@@ -82,6 +82,6 @@ V4 建立在 [V3 支承判据](MOTION_V3_CN.md) 上。每次从受支承变为�
 
 将 origin-chain-s 改成 0 可关闭间接路径。将 origin-model 改成 legacy 可保留 V3 支承和分层、单独回到旧来源诊断。建议固定沉降床、种子和风场，每次只调整一个参数。对照 1、2、4 ms 记忆，0、0.1、0.2 ms 传递间隔，0.5、1、2 倍风功门槛。这里的参数均为待标定的研究定义。
 
-在 SCNet 新目录解压上传包，进入 AeoLmp 运行 `sbatch build_coupled.slurm` 重新编译，检查两进程自检通过后再提交正式作业。示例脚本默认纯流体启动，冲击启动请设 `--startup impact`。旧的输运检查点无法补齐 V4 需要的历史，应从兼容的沉降床或新初态开始。旧 5 ms 轨迹无法准确恢复逐步碰撞力和做功。
+使用本地入口时默认纯流体启动，冲击启动请设 `--startup impact`。旧的输运检查点无法补齐 V4 需要的历史，应从兼容的沉降床或新初态开始。旧 5 ms 轨迹无法准确恢复逐步碰撞力和做功。
 
-[V6.4 验收记录](../../validation_records/v64/README.md)
+[V6.4 验收记录](../validation/v64/README.md)

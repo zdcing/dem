@@ -8,7 +8,7 @@ import zipfile
 
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", nargs="?", type=Path,
                         default=root.parent / "AeoLmp.zip")
@@ -30,7 +30,7 @@ def main():
                                  and not name.startswith("._")
                                  and not (relative == Path("build_package")
                                           and (name == "build" or name.startswith(("build_", "build.", "build-"))))
-                                 and not (relative == Path("run_cases") and name == "runs"))
+                                 and not (relative in (Path("."), Path("run_cases")) and name == "runs"))
                 for name in sorted(files):
                     if name == ".DS_Store" or name.startswith("._") or name.endswith((".pyc", ".pyo")):
                         continue

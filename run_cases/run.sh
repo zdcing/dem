@@ -39,7 +39,7 @@ import json
 from pathlib import Path
 c = json.loads(Path('config.json').read_text())
 if c['preset'] == 'paper' and c.get('upper', {}).get('lid_action') != 'abort_first_contact':
-    raise SystemExit('Paper runs require the strict V6.5.2 lid. Use periodic_unsteady.slurm or --wind-solver unsteady --bed-drag sheltered --air-cells 518.')
+    raise SystemExit('Paper runs require the strict V6.5.2 lid. Use --wind-solver unsteady --bed-drag sheltered --air-cells 518.')
 PY
 if [[ -n $settled_from ]]; then
   "$python_cmd" "$root/prepare.py" reuse-settled . "$settled_from"

@@ -4,8 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
-root = Path(__file__).resolve().parent
-manifest = json.loads((root / 'BUNDLE_SHA256.json').read_text(encoding='utf-8'))
+root = Path(__file__).resolve().parents[1]
+manifest = json.loads((root / 'tools' / 'BUNDLE_SHA256.json').read_text(encoding='utf-8'))
 bad = []
 for relative, expected in manifest.items():
     path = root / relative

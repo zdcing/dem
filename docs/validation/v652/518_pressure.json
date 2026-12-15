@@ -1,0 +1,237 @@
+{
+  "case": "smoke_mono200",
+  "boundary": "dynamic_offset",
+  "max_air_excursion_d": 0.15467409108504362,
+  "air_QC": {
+    "rows": 40,
+    "mesh": {
+      "cells": 518,
+      "profiles": 1,
+      "max_momentum_error_Pa_s": 6.661338147750939e-16,
+      "reaction": "visible_area_overlap"
+    },
+    "wind_driver": "pressure",
+    "upper": {
+      "max_top_impulse_error_Pa_s": 3.3881317890172014e-21,
+      "reflections": 0,
+      "near_top_samples": 0,
+      "min_clearance_m": 0.29442678192509764,
+      "max_Q99_m": 0.0055,
+      "review_particle_lid": false
+    },
+    "end_s": 0.02,
+    "forcing_max_abs_error": 0.0,
+    "observed_ustar_range": [
+      0.206,
+      0.206
+    ],
+    "wind_solver": "unsteady",
+    "min_air_stress_ratio": 0.134728518103,
+    "half_clipped_windows": 0,
+    "clipped_update_fraction": 0.0,
+    "periodic_clip_fraction": 0.0,
+    "cumulative_air_Pa_s": {
+      "net_change": -0.0019396987648712116,
+      "J_top": 0.0010396819999999997,
+      "J_wall": 0.0007104472435255214,
+      "J_grains": 0.0022673405810232257,
+      "J_remap": -4.214222153350227e-06,
+      "residual": 3.1970915071431478e-12,
+      "exchange_error": -1.947227101783966e-16,
+      "relative_to_top": 3.0750667099585726e-09,
+      "J_pressure": 2.6212786337943828e-06,
+      "abs_J_pressure": 0.6801092617887261,
+      "J_pressure_geometry": 2.621278633823121e-06,
+      "max_step_pressure_error": 1.0428497361489492e-18,
+      "clean_residual": 7.472241488754028e-11,
+      "joint_residual": 3.190784442219652e-12,
+      "max_window_clean_error": 5.904725696565492e-12,
+      "max_window_joint_error": 2.272719115496962e-12,
+      "relative_to_external_scale": 4.693674615951249e-12
+    },
+    "boundary": {
+      "mode": "dynamic_offset",
+      "initial_half_m": 0.00043542401278252196,
+      "max_update_jump_d": 0.0021767650585681475,
+      "total_travel_d": 0.4466415420295973,
+      "weak_updates": 2000.0,
+      "gross_remap_Pa_s": 4.214222153350227e-06,
+      "remap_to_top": 0.004053376083600783,
+      "folded_Pa_s": 0.0,
+      "max_remap_error": 2.1437030072085983e-16,
+      "max_exchange_error": 1.4823076576950256e-21
+    },
+    "shelter": {
+      "air_m": 0.0005441048735620852,
+      "mean_blocked_fraction": 0.00923013497595504,
+      "max_half_bulk_drift_from_first_output_d": 0.15467409107245278,
+      "unreliable_bulk_rows": 40
+    },
+    "sliced_bed": {
+      "min_m": 0.000487492720639,
+      "max_m": 0.000541474710438,
+      "max_jump_d": 0.0025944594669137034,
+      "max_phi": 0.9655102510738893
+    },
+    "air": {
+      "max_residual": 9.99009632625621e-07,
+      "mean_evals": 2.965,
+      "max_evals": 3.0,
+      "backtracks": 0.0,
+      "max_abs_budget_Pa_s": 2.273136662082377e-12,
+      "max_abs_exchange_Pa_s": 2.40896170199123e-16,
+      "max_step_error_Pa_s": 1.386069309475209e-13,
+      "negative_stress_update_fraction": 0.0
+    },
+    "coupling": null,
+    "note": "Checks time, driver and solver diagnostics; does not certify steady background, cycle convergence or physical validity."
+  },
+  "projection_checks": [
+    {
+      "step": 0,
+      "h_air_force": 0.0005396300301992947,
+      "particles": 487,
+      "effective": 7,
+      "periodic_candidates": 0,
+      "max_fraction_error": 2.7755575615628914e-17,
+      "max_sample_height_error_m": 1.0842021724855044e-19
+    },
+    {
+      "step": 10000,
+      "h_air_force": 0.0005566642325633338,
+      "particles": 487,
+      "effective": 45,
+      "periodic_candidates": 0,
+      "max_fraction_error": 1.1102230246251565e-16,
+      "max_sample_height_error_m": 3.2526065174565133e-19
+    },
+    {
+      "step": 40000,
+      "h_air_force": 0.0005441189356033391,
+      "particles": 487,
+      "effective": 32,
+      "periodic_candidates": 0,
+      "max_fraction_error": 1.3877787807814457e-17,
+      "max_sample_height_error_m": 5.421010862427522e-19
+    }
+  ],
+  "ranks": 1,
+  "resume_ranks": 1,
+  "executable_sha256": "a1c09b0f52c9b606c45d14bafdf33cd46eb25dfc436535857455434d985f3817",
+  "bed_max_jump_d": 0.0025944594669137034,
+  "bed_height_range_m": [
+    0.000487492720639,
+    0.000541474710438
+  ],
+  "max_residual": 9.99009632625621e-07,
+  "max_resumed_air_difference": {
+    "air_momentum_end": 2.9864264305956567e-07,
+    "air_U_1d": 0.0011197610988261941,
+    "air_J_grains": 5.3304708714526196e-08,
+    "air_budget_residual": 1.2754674974611163e-13
+  },
+  "launch_evidence": {
+    "scope": "complete, non-censored saltation and short_hop of type 2 only",
+    "n": 234,
+    "origins": {
+      "unknown": 171,
+      "indirect_candidate": 13,
+      "splash_candidate": 13,
+      "rebound": 37
+    },
+    "grades": {
+      "unresolved": 171,
+      "partial": 13,
+      "candidate": 50
+    },
+    "reasons": {
+      "insufficient_evidence": 70,
+      "two_contact_path": 13,
+      "short_history": 101,
+      "direct_impact": 13,
+      "recent_downward_landing": 37
+    },
+    "unknown_fraction": 0.7307692307692307,
+    "max_abs_residual_all_events": {
+      "pre_R_px": 1.56689030834e-23,
+      "pre_R_py": 4.87972198245e-24,
+      "pre_R_pz": 6.90550534857e-24,
+      "pre_R_energy_J": 1.2391921472e-23
+    }
+  },
+  "low_work_factor_test": {
+    "scope": "complete, non-censored saltation and short_hop of type 2 only",
+    "n": 234,
+    "origins": {
+      "unknown": 171,
+      "indirect_candidate": 13,
+      "splash_candidate": 13,
+      "rebound": 37
+    },
+    "grades": {
+      "unresolved": 171,
+      "partial": 13,
+      "candidate": 50
+    },
+    "reasons": {
+      "insufficient_evidence": 70,
+      "two_contact_path": 13,
+      "short_history": 101,
+      "direct_impact": 13,
+      "recent_downward_landing": 37
+    },
+    "unknown_fraction": 0.7307692307692307,
+    "max_abs_residual_all_events": {
+      "pre_R_px": 1.56689030834e-23,
+      "pre_R_py": 4.87972198245e-24,
+      "pre_R_pz": 6.90550534857e-24,
+      "pre_R_energy_J": 1.2391921472e-23
+    }
+  },
+  "v3_evidence_identical_transport_profile_and_flight_keys": true,
+  "trajectory_columns": 39,
+  "branch_profile_rows": 0,
+  "profile_rows": 560,
+  "full_compact_off_profiles_identical": true,
+  "shared_pre_checkpoint_windows": 17,
+  "checkpoint_step": 17507,
+  "wind_solver": "unsteady",
+  "final_step": 40000,
+  "full_compact_off_transport_and_layer_identical": true,
+  "matched_completed_nonmicro_flights": 3294,
+  "exactly_200_steps_retained": 11,
+  "trace_window_steps": [
+    14000,
+    15000,
+    16000,
+    17000,
+    18000,
+    19000,
+    20000,
+    21000,
+    22000,
+    23000,
+    24000,
+    25000,
+    26000
+  ],
+  "compact_closure": {
+    "windows": 40,
+    "max_abs_momentum_residual": 1.301042606982605e-17,
+    "max_abs_exchange_residual": 2.236166980751353e-18,
+    "units": "kg/(m s)",
+    "cutoff_m": 0.0006396300301992948
+  },
+  "resumed_closure": {
+    "windows": 40,
+    "max_abs_momentum_residual": 1.301042606982605e-17,
+    "max_abs_exchange_residual": 2.236166980751353e-18,
+    "units": "kg/(m s)",
+    "cutoff_m": 0.0006396300301992948
+  },
+  "resumed_max_absolute_flux_difference": 8.041918999994457e-08,
+  "compact_events_bytes": 1737231,
+  "full_events_bytes": 11255435,
+  "air_cells": 518,
+  "driver": "pressure"
+}

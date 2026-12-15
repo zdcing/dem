@@ -212,7 +212,7 @@ class InputGenerationTests(unittest.TestCase):
             self.assertEqual(config['motion']['hop_dm'],2.)
             self.assertEqual(config['motion']['dump_every']*config['dt'],.005)
             sources=json.loads((folder/'SOURCE_HASHES.json').read_text())
-            self.assertIn('run_cases/periodic_unsteady.slurm',sources)
+            self.assertIn('run_local.py',sources)
             self.assertTrue(all((ROOT.parent/k).is_file() for k in sources))
 
 class SchemaTwoTests(unittest.TestCase):

@@ -10,10 +10,10 @@ import argparse,hashlib,json,math,pathlib,random,shutil,statistics
 ROOT=pathlib.Path(__file__).resolve().parent
 PROJECT_ROOT=ROOT.parent
 PACKAGE_ROOT=PROJECT_ROOT/'build_package'
-SOURCE_FILES=[PACKAGE_ROOT/'build.sh',PACKAGE_ROOT/'tools/air_calibrate.cpp',ROOT/'calibrate_upper.py',PACKAGE_ROOT/'vendor/lammps/src/GRANULAR/pair_granular.h',
+SOURCE_FILES=[PROJECT_ROOT/'run_local.py',PACKAGE_ROOT/'build.sh',PACKAGE_ROOT/'tools/air_calibrate.cpp',ROOT/'calibrate_upper.py',PACKAGE_ROOT/'vendor/lammps/src/GRANULAR/pair_granular.h',
               PACKAGE_ROOT/'vendor/lammps/src/GRANULAR/pair_granular.cpp',*sorted((PACKAGE_ROOT/'src').glob('*.cpp')),
               *sorted((PACKAGE_ROOT/'src').glob('*.h')),
-              *(ROOT/name for name in ('prepare.py','run.sh','analyze.py','analyze_motion.py','analyze_branches.py','diagnostics/mesh65.py','diagnostics/settle651.py','diagnostics/validity652.py','diagnostics/shelter_checks.py','diagnostics/upper_checks.py','check_periodic.py','diagnostics/__init__.py','diagnostics/branch_events.py','diagnostics/motion_profiles.py','periodic_unsteady.slurm'))]
+              *(ROOT/name for name in ('prepare.py','run.sh','analyze.py','analyze_motion.py','analyze_branches.py','diagnostics/mesh65.py','diagnostics/settle651.py','diagnostics/validity652.py','diagnostics/shelter_checks.py','diagnostics/upper_checks.py','check_periodic.py','diagnostics/__init__.py','diagnostics/branch_events.py','diagnostics/motion_profiles.py'))]
 
 # dm 是名义直径，后两项是各类颗粒直径相对 dm 的下/上界。
 GRAIN_PRESETS={'poly200':(2e-4,.8,1.2),

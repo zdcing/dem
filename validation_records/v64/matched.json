@@ -1,0 +1,42 @@
+[
+  {
+    "period_s": 1.0,
+    "wind_driver": "pressure",
+    "ustar": 0.4183879778387519,
+    "gust_amplitude": 0.0,
+    "pressure_amplitude": 0.011649406195446561,
+    "mean_top_Pa": 0.21443441249999998,
+    "floor_m": 0.00351906,
+    "air_top_m": 0.3,
+    "z_ref_m": 0.01351906,
+    "U_ref_mean_mps": 5.307968752630267,
+    "U_ref_A1_mps": 0.009999927856835426,
+    "U_ref_lag_deg": -8.681133394357415,
+    "wall_A1_Pa": 0.0007081239964650322,
+    "U_5d_A1_mps": 0.006404820970026925,
+    "dt_s": 0.000125,
+    "cycles": 44,
+    "end_profile_change_mps": 8.264102646649008e-08,
+    "target_ref_A1_mps": 0.01
+  },
+  {
+    "period_s": 1.0,
+    "wind_driver": "stress",
+    "ustar": 0.41679198777708215,
+    "gust_amplitude": 0.05163213969667665,
+    "pressure_amplitude": 0.0,
+    "mean_top_Pa": 0.21443441249999995,
+    "floor_m": 0.00351906,
+    "air_top_m": 0.3,
+    "z_ref_m": 0.01351906,
+    "U_ref_mean_mps": 5.307968553413694,
+    "U_ref_A1_mps": 0.0100011207528075,
+    "U_ref_lag_deg": -163.3553421065419,
+    "wall_A1_Pa": 0.0006774501119414799,
+    "U_5d_A1_mps": 0.006170116799319421,
+    "dt_s": 0.000125,
+    "cycles": 69,
+    "end_profile_change_mps": 8.541924323424155e-08,
+    "target_ref_A1_mps": 0.01
+  }
+]

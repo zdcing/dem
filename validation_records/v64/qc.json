@@ -1,0 +1,78 @@
+{
+  "rows": 90,
+  "wind_driver": "pressure",
+  "upper": {
+    "max_top_impulse_error_Pa_s": 1.0842021724855044e-19,
+    "reflections": 0,
+    "near_top_samples": 0,
+    "min_clearance_m": 0.019111730547754887,
+    "max_Q99_m": 0.004999999999999999,
+    "review_particle_lid": false
+  },
+  "end_s": 0.045,
+  "forcing_max_abs_error": 2.4807933485249123e-13,
+  "observed_ustar_range": [
+    0.418387977839,
+    0.418387977839
+  ],
+  "wind_solver": "unsteady",
+  "min_air_stress_ratio": 0.383076235529,
+  "half_clipped_windows": 0,
+  "clipped_update_fraction": 0.0,
+  "periodic_clip_fraction": 0.0,
+  "cumulative_air_Pa_s": {
+    "net_change": -0.010408326394508727,
+    "J_top": 0.00964954856250001,
+    "J_wall": 0.0051219033619328705,
+    "J_grains": 0.017903546762293724,
+    "J_remap": -1.0904730524548014e-05,
+    "residual": 8.905992098953523e-11,
+    "exchange_error": -8.881784197001252e-16,
+    "relative_to_top": 9.229439119632924e-09,
+    "J_pressure": 0.0029784798086824856,
+    "abs_J_pressure": 0.05319518888248062,
+    "J_pressure_geometry": 4.5681318035038345e-06,
+    "max_step_pressure_error": 6.885869484023432e-20,
+    "clean_residual": 3.344823203133007e-11,
+    "joint_residual": 8.899716033572425e-11,
+    "max_window_clean_error": 2.2722735422853885e-12,
+    "max_window_joint_error": 3.3513192125196736e-11,
+    "relative_to_external_scale": 1.4171420648786304e-09
+  },
+  "boundary": {
+    "mode": "dynamic_offset",
+    "initial_half_m": 0.00043620577908492575,
+    "max_update_jump_d": 0.00384374891627807,
+    "total_travel_d": 0.6193630214095621,
+    "weak_updates": 4500.0,
+    "gross_remap_Pa_s": 1.0904730524548014e-05,
+    "remap_to_top": 0.0011300767547744027,
+    "folded_Pa_s": 0.0,
+    "max_remap_error": 2.6570511588742062e-17,
+    "max_exchange_error": 4.235164736271502e-21
+  },
+  "shelter": {
+    "air_m": 0.0004894091810837627,
+    "mean_blocked_fraction": 0.009820848639221337,
+    "max_half_bulk_drift_from_first_output_d": 0.2584279841460875,
+    "unreliable_bulk_rows": 90
+  },
+  "sliced_bed": {
+    "min_m": 0.000481771507373,
+    "max_m": 0.000517588257408,
+    "max_jump_d": 0.003632336044413157,
+    "max_phi": 0.9655102510738893
+  },
+  "air": {
+    "max_residual": 9.98374086104546e-07,
+    "mean_evals": 2.4602222222222223,
+    "max_evals": 3.0,
+    "backtracks": 0.0,
+    "max_abs_budget_Pa_s": 3.3513171587188864e-11,
+    "max_abs_exchange_Pa_s": 2.500170209751573e-16,
+    "max_step_error_Pa_s": 1.7412182379221702e-12,
+    "negative_stress_update_fraction": 0.0
+  },
+  "coupling": null,
+  "note": "Checks time, driver and solver diagnostics; does not certify steady background, cycle convergence or physical validity."
+}

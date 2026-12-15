@@ -1,0 +1,11 @@
+build_package/build/
+build_package/build.backup.*/
+run_cases/runs/*
+!run_cases/runs/.gitkeep
+*.tar.gz
+__pycache__/
+*.pyc
+*.zip
+.DS_Store
+._*
+__MACOSX/

@@ -1,0 +1,10 @@
+{
+  "pressure": true,
+  "max_momentum_restart_diff": 2.055300374337321e-12,
+  "reflections": 1,
+  "near_top_steps": 100.0,
+  "restart_step": 57,
+  "changed_reference_rejected": true,
+  "missing_coverage_rejected": true,
+  "max_J_error": 0.0
+}

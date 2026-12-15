@@ -1,0 +1,22 @@
+{
+  "dynamic_offset": {
+    "resume_max_diff": {
+      "h_air": 0.0,
+      "air_momentum_end": 0.0,
+      "air_J_remap": 0.0,
+      "air_J_wall": 0.0,
+      "air_J_top": 0.0
+    },
+    "updates": 400,
+    "h_reference": 0.0029638888888888887,
+    "h_half_initial": 0.0029000000000000002,
+    "peak_height_error_d": 0.000259901829104753,
+    "peak_motion_d": 0.25000000000000067,
+    "cell_crossings": 4,
+    "cumulative_relative_error": 6.893289466620923e-09,
+    "net_remap": -8.122475329946167e-05,
+    "last_cycle_J_pressure": -1.924471571204871e-05,
+    "last_cycle_geometry": -1.9244715712049868e-05,
+    "last_cycle_J_clean": 1.2049043674692422e-18
+  }
+}
